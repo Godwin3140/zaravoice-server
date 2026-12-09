@@ -1,0 +1,100 @@
+✓ Created objects.
+├── ✓ Uploaded C:\Users\aa\zaravoice-server\modal_app.py
+├── ✓ Uploaded C:\Users\aa\zaravoice-server\config
+├── ✓ Uploaded C:\Users\aa\zaravoice-server\tests\data\speech_60s.wav
+├── ✓ Uploaded C:\Users\aa\zaravoice-server\zvclient
+├── ✓ Uploaded C:\Users\aa\zaravoice-server\server
+├── ✓ Uploaded C:\Users\aa\zaravoice-server
+├── ✓ Created Function api
+│   └── https://cap2020202020--zaravoice-staging-api.eu-west.modal.run 
+│       (unauthenticated)
+├── ✓ Created Function housekeeping.
+├── ✓ Created Function remove_preset.
+├── ✓ Created Function loadtest.
+├── ✓ Created Function Live.*.
+├── ✓ Uploaded C:\Users\aa\zaravoice-server\docker\stubs
+└── ✓ Created Function Trainer.*.
+✓ App deployed in 8.921s! 🎉
+
+View Deployment: 
+https://modal.com/apps/cap2020202020/main/deployed/zaravoice-staging
+Deploying zaravoice-staging (first build ~15-25 min, later ~1-2 min)...
+  with TEST override {"live_gpus":["L4"],"live_max_containers":1,"sessions_per_gpu":12} (redeploy without --override afterwards)
+  API:  https://cap2020202020--zaravoice-staging-api.eu-west.modal.run
+  Live: https://cap2020202020--zaravoice-staging-live.eu-west.modal.run
+Deployed. Nothing keeps running: GPUs start on demand and stop after their idle time.
+Capacity test on staging: [1, 2, 4, 6, 8, 10] simultaneous sessions x 45 s (from a Modal machine in the same region)...
+Traceback (most recent call last):
+  File "C:\Users\aa\zaravoice-server\.venv\Lib\site-packages\modal\_grpc_client.py", line 164, in direct
+    return await self.client._call_unary(self.wrapped_method, req, timeout=timeout, metadata=metadata)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\zaravoice-server\.venv\Lib\site-packages\modal\client.py", line 611, in _call_unary
+    return await self._call_safely(coro, grpclib_method.name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\zaravoice-server\.venv\Lib\site-packages\modal\client.py", line 561, in _call_safely
+    return await request_task
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\zaravoice-server\.venv\Lib\site-packages\grpclib\client.py", line 912, in __call__
+    await stream.send_message(message, end=True)
+  File "C:\Users\aa\zaravoice-server\.venv\Lib\site-packages\grpclib\client.py", line 242, in send_message
+    await self.send_request()
+  File "C:\Users\aa\zaravoice-server\.venv\Lib\site-packages\grpclib\client.py", line 174, in send_request
+    protocol = await self._channel.__connect__()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\zaravoice-server\.venv\Lib\site-packages\modal\_utils\grpc_utils.py", line 137, in __connect__
+    return await super().__connect__()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\zaravoice-server\.venv\Lib\site-packages\grpclib\client.py", line 748, in __connect__
+    self._protocol = await self._create_connection()
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\zaravoice-server\.venv\Lib\site-packages\modal\_utils\grpc_utils.py", line 147, in _create_connection
+    protocol = await self._open_connection()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\zaravoice-server\.venv\Lib\site-packages\modal\_utils\grpc_utils.py", line 169, in _open_connection
+    return await super()._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\zaravoice-server\.venv\Lib\site-packages\grpclib\client.py", line 725, in _create_connection
+    _, protocol = await self._loop.create_connection(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1083, in create_connection
+    infos = await self._ensure_resolved(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1466, in _ensure_resolved
+    return await loop.getaddrinfo(host, port, family=family, type=type,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 905, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 978, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\aa\zaravoice-server\zv.py", line 516, in <module>
+    main()
+  File "C:\Users\aa\zaravoice-server\zv.py", line 510, in main
+    {"secrets": cmd_secrets, "deploy": cmd_deploy, "status": cmd_status, "stop-all": cmd_stop_all, "cost": cmd_cost,
+  File "C:\Users\aa\zaravoice-server\zv.py", line 404, in cmd_loadtest
+    res = fn.remote(cfg["urls"]["live"], a.voice, a.streams, a.seconds, a.chunk)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\zaravoice-server\.venv\Lib\site-packages\modal\_object.py", line 49, in wrapped
+    return await method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\zaravoice-server\.venv\Lib\site-packages\modal\_functions.py", line 2115, in remote
+    return await self._call_function(args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\zaravoice-server\.venv\Lib\site-packages\modal\_functions.py", line 2050, in _call_function
+    return await invocation.run_function()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\aa\zaravoice-server\.venv\Lib\site-packages\modal\_functions.py", line 496, in run_function
+    await_response: api_pb2.AttemptAwaitResponse = await self.stub.AttemptAwait(
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+modal.exception.ConnectionError: [Errno 11001] getaddrinfo failed
+Capacity test on staging: [1, 2, 4, 6, 8, 10] simultaneous sessions x 45 s (from a Modal machine in the same region)...
+Most sessions that kept up on one NVIDIA L4: 6   (loadtest_staging_L4_20261209_111940.json)

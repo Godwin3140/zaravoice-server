@@ -14,7 +14,7 @@ from zvclient.live import load_48k, stream_file, summarize
 
 async def one(url, secret, aud, voice, seconds, chunk, audio, i):
     sid = f"load-{uuid.uuid4().hex[:12]}"
-    tok = make_token(secret, aud, f"loadtest-{i}", "live", voice, sid, max_s=seconds + 30)
+    tok = make_token(secret, aud, f"loadtest-{i}", "live", voice, sid, max_seconds=seconds + 30)
     try:
         r = await stream_file(url, tok, audio, chunk=chunk, src_f0=200.0)
         s = summarize(r["chunks"], chunk)

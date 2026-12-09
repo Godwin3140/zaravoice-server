@@ -4,7 +4,7 @@
   "routing_region": "eu-west",
   "live_gpus": ["L4", "A10"],
   "train_gpus": ["A10", "L4"],
-  "sessions_per_gpu": 4,
+  "sessions_per_gpu": 5,
   "live_max_containers": 2,
   "train_max_containers": 1,
   "api_max_containers": 2,

@@ -1,0 +1,631 @@
+Building image im-yKvYtMASMx2wUiScUIMkJL
+
+=> Step 0: FROM base
+
+=> Step 1: ENV ZV_ENV=staging
+
+=> Step 2: ENV ZV_SESSIONS_PER_GPU=5
+
+=> Step 3: ENV PYTHONPATH=/opt/app
+
+=> Step 4: ENV ZV_CONFIG_OVERRIDE=''
+Saving image...
+Image saved, took 407.14ms
+
+Built image im-yKvYtMASMx2wUiScUIMkJL in 1.03s
+
+
+Building image im-ErGMOxwuvLAIGxRkSuwd4H
+
+=> Step 0: FROM base
+
+=> Step 1: ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1 HF_HOME=/opt/hf
+
+=> Step 2: RUN apt-get update && apt-get install -y --no-install-recommends git libsndfile1 \
+    && rm -rf /var/lib/apt/lists/*
+Get:1 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+Get:2 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Get:3 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+Get:4 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Get:5 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+Get:6 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+Get:7 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+Get:8 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1792 kB]
+Get:9 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4975 kB]
+Get:10 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
+Get:11 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8613 kB]
+Get:12 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1677 kB]
+Get:13 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+Get:14 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+Get:15 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1378 kB]
+Get:16 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [8311 kB]
+Get:17 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4656 kB]
+Get:18 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [110 kB]
+Fetched 50.3 MB in 13s (3873 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  git-man libbrotli1 libcurl3-gnutls liberror-perl libexpat1 libflac8
+  libgdbm-compat4 libgdbm6 libldap-2.5-0 libnghttp2-14 libogg0 libopus0
+  libperl5.34 libpsl5 librtmp1 libsasl2-2 libsasl2-modules-db libssh-4
+  libvorbis0a libvorbisenc2 perl perl-base perl-modules-5.34
+Suggested packages:
+  gettext-base git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui
+  gitk gitweb git-cvs git-mediawiki git-svn gdbm-l10n opus-tools perl-doc
+  libterm-readline-gnu-perl | libterm-readline-perl-perl make
+  libtap-harness-archive-perl
+Recommended packages:
+  patch less ssh-client libldap-common publicsuffix libsasl2-modules netbase
+The following NEW packages will be installed:
+  git git-man libbrotli1 libcurl3-gnutls liberror-perl libexpat1 libflac8
+  libgdbm-compat4 libgdbm6 libldap-2.5-0 libnghttp2-14 libogg0 libopus0
+  libperl5.34 libpsl5 librtmp1 libsasl2-2 libsasl2-modules-db libsndfile1
+  libssh-4 libvorbis0a libvorbisenc2 perl perl-modules-5.34
+The following packages will be upgraded:
+  perl-base
+1 upgraded, 24 newly installed, 0 to remove and 58 not upgraded.
+Need to get 16.1 MB of archives.
+After this operation, 75.3 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 perl-base amd64 5.34.0-3ubuntu1.11 [1763 kB]
+Get:2 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 perl-modules-5.34 all 5.34.0-3ubuntu1.11 [2977 kB]
+Get:3 http://archive.ubuntu.com/ubuntu jammy/main amd64 libgdbm6 amd64 1.23-1 [33.9 kB]
+Get:4 http://archive.ubuntu.com/ubuntu jammy/main amd64 libgdbm-compat4 amd64 1.23-1 [6606 B]
+Get:5 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libperl5.34 amd64 5.34.0-3ubuntu1.11 [4827 kB]
+Get:6 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 perl amd64 5.34.0-3ubuntu1.11 [232 kB]
+Get:7 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libexpat1 amd64 2.4.7-1ubuntu0.13 [104 kB]
+Get:8 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libnghttp2-14 amd64 1.43.0-1ubuntu0.5 [77.0 kB]
+Get:9 http://archive.ubuntu.com/ubuntu jammy/main amd64 libpsl5 amd64 0.21.0-1.2build2 [58.4 kB]
+Get:10 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libbrotli1 amd64 1.0.9-2ubuntu0.1 [315 kB]
+Get:11 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libsasl2-modules-db amd64 2.1.27+dfsg2-3ubuntu1.4 [20.6 kB]
+Get:12 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libsasl2-2 amd64 2.1.27+dfsg2-3ubuntu1.4 [53.8 kB]
+Get:13 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libldap-2.5-0 amd64 2.5.20+dfsg-0ubuntu0.22.04.1 [184 kB]
+Get:14 http://archive.ubuntu.com/ubuntu jammy/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2build4 [58.2 kB]
+Get:15 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libssh-4 amd64 0.9.6-2ubuntu0.22.04.9 [188 kB]
+Get:16 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libcurl3-gnutls amd64 7.81.0-1ubuntu1.30 [287 kB]
+Get:17 http://archive.ubuntu.com/ubuntu jammy/main amd64 liberror-perl all 0.17029-1 [26.5 kB]
+Get:18 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 git-man all 1:2.34.1-1ubuntu1.20 [954 kB]
+Get:19 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 git amd64 1:2.34.1-1ubuntu1.20 [3177 kB]
+Get:20 http://archive.ubuntu.com/ubuntu jammy/main amd64 libogg0 amd64 1.3.5-0ubuntu3 [22.9 kB]
+Get:21 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libflac8 amd64 1.3.3-2ubuntu0.2 [111 kB]
+Get:22 http://archive.ubuntu.com/ubuntu jammy/main amd64 libopus0 amd64 1.3.1-0.1build2 [203 kB]
+Get:23 http://archive.ubuntu.com/ubuntu jammy/main amd64 libvorbis0a amd64 1.3.7-1build2 [99.2 kB]
+Get:24 http://archive.ubuntu.com/ubuntu jammy/main amd64 libvorbisenc2 amd64 1.3.7-1build2 [82.6 kB]
+Get:25 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libsndfile1 amd64 1.0.31-2ubuntu0.4 [196 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 16.1 MB in 0s (100 MB/s)
+(Reading database ... 
+[1A(Reading database ... 5%
+[1A(Reading database ... 10%
+[1A(Reading database ... 15%
+[1A(Reading database ... 20%
+[1A(Reading database ... 25%
+[1A(Reading database ... 30%
+[1A(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%
+[1A(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%
+[1A(Reading database ... 100%(Reading database ... 6651 files and directories currently installed.)
+Preparing to unpack .../perl-base_5.34.0-3ubuntu1.11_amd64.deb ...
+Unpacking perl-base (5.34.0-3ubuntu1.11) over (5.34.0-3ubuntu1.3) ...
+Setting up perl-base (5.34.0-3ubuntu1.11) ...
+Selecting previously unselected package perl-modules-5.34.
+(Reading database ... 
+[1A(Reading database ... 5%
+[1A(Reading database ... 10%
+[1A(Reading database ... 15%
+[1A(Reading database ... 20%
+[1A(Reading database ... 25%
+[1A(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%
+[1A(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6651 files and directories currently installed.)
+Preparing to unpack .../00-perl-modules-5.34_5.34.0-3ubuntu1.11_all.deb ...
+Unpacking perl-modules-5.34 (5.34.0-3ubuntu1.11) ...
+Selecting previously unselected package libgdbm6:amd64.
+Preparing to unpack .../01-libgdbm6_1.23-1_amd64.deb ...
+Unpacking libgdbm6:amd64 (1.23-1) ...
+Selecting previously unselected package libgdbm-compat4:amd64.
+Preparing to unpack .../02-libgdbm-compat4_1.23-1_amd64.deb ...
+Unpacking libgdbm-compat4:amd64 (1.23-1) ...
+Selecting previously unselected package libperl5.34:amd64.
+Preparing to unpack .../03-libperl5.34_5.34.0-3ubuntu1.11_amd64.deb ...
+Unpacking libperl5.34:amd64 (5.34.0-3ubuntu1.11) ...
+Selecting previously unselected package perl.
+Preparing to unpack .../04-perl_5.34.0-3ubuntu1.11_amd64.deb ...
+Unpacking perl (5.34.0-3ubuntu1.11) ...
+Selecting previously unselected package libexpat1:amd64.
+Preparing to unpack .../05-libexpat1_2.4.7-1ubuntu0.13_amd64.deb ...
+Unpacking libexpat1:amd64 (2.4.7-1ubuntu0.13) ...
+Selecting previously unselected package libnghttp2-14:amd64.
+Preparing to unpack .../06-libnghttp2-14_1.43.0-1ubuntu0.5_amd64.deb ...
+Unpacking libnghttp2-14:amd64 (1.43.0-1ubuntu0.5) ...
+Selecting previously unselected package libpsl5:amd64.
+Preparing to unpack .../07-libpsl5_0.21.0-1.2build2_amd64.deb ...
+Unpacking libpsl5:amd64 (0.21.0-1.2build2) ...
+Selecting previously unselected package libbrotli1:amd64.
+Preparing to unpack .../08-libbrotli1_1.0.9-2ubuntu0.1_amd64.deb ...
+Unpacking libbrotli1:amd64 (1.0.9-2ubuntu0.1) ...
+Selecting previously unselected package libsasl2-modules-db:amd64.
+Preparing to unpack .../09-libsasl2-modules-db_2.1.27+dfsg2-3ubuntu1.4_amd64.deb ...
+Unpacking libsasl2-modules-db:amd64 (2.1.27+dfsg2-3ubuntu1.4) ...
+Selecting previously unselected package libsasl2-2:amd64.
+Preparing to unpack .../10-libsasl2-2_2.1.27+dfsg2-3ubuntu1.4_amd64.deb ...
+Unpacking libsasl2-2:amd64 (2.1.27+dfsg2-3ubuntu1.4) ...
+Selecting previously unselected package libldap-2.5-0:amd64.
+Preparing to unpack .../11-libldap-2.5-0_2.5.20+dfsg-0ubuntu0.22.04.1_amd64.deb ...
+Unpacking libldap-2.5-0:amd64 (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Selecting previously unselected package librtmp1:amd64.
+Preparing to unpack .../12-librtmp1_2.4+20151223.gitfa8646d.1-2build4_amd64.deb ...
+Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build4) ...
+Selecting previously unselected package libssh-4:amd64.
+Preparing to unpack .../13-libssh-4_0.9.6-2ubuntu0.22.04.9_amd64.deb ...
+Unpacking libssh-4:amd64 (0.9.6-2ubuntu0.22.04.9) ...
+Selecting previously unselected package libcurl3-gnutls:amd64.
+Preparing to unpack .../14-libcurl3-gnutls_7.81.0-1ubuntu1.30_amd64.deb ...
+Unpacking libcurl3-gnutls:amd64 (7.81.0-1ubuntu1.30) ...
+Selecting previously unselected package liberror-perl.
+Preparing to unpack .../15-liberror-perl_0.17029-1_all.deb ...
+Unpacking liberror-perl (0.17029-1) ...
+Selecting previously unselected package git-man.
+Preparing to unpack .../16-git-man_1%3a2.34.1-1ubuntu1.20_all.deb ...
+Unpacking git-man (1:2.34.1-1ubuntu1.20) ...
+Selecting previously unselected package git.
+Preparing to unpack .../17-git_1%3a2.34.1-1ubuntu1.20_amd64.deb ...
+Unpacking git (1:2.34.1-1ubuntu1.20) ...
+Selecting previously unselected package libogg0:amd64.
+Preparing to unpack .../18-libogg0_1.3.5-0ubuntu3_amd64.deb ...
+Unpacking libogg0:amd64 (1.3.5-0ubuntu3) ...
+Selecting previously unselected package libflac8:amd64.
+Preparing to unpack .../19-libflac8_1.3.3-2ubuntu0.2_amd64.deb ...
+Unpacking libflac8:amd64 (1.3.3-2ubuntu0.2) ...
+Selecting previously unselected package libopus0:amd64.
+Preparing to unpack .../20-libopus0_1.3.1-0.1build2_amd64.deb ...
+Unpacking libopus0:amd64 (1.3.1-0.1build2) ...
+Selecting previously unselected package libvorbis0a:amd64.
+Preparing to unpack .../21-libvorbis0a_1.3.7-1build2_amd64.deb ...
+Unpacking libvorbis0a:amd64 (1.3.7-1build2) ...
+Selecting previously unselected package libvorbisenc2:amd64.
+Preparing to unpack .../22-libvorbisenc2_1.3.7-1build2_amd64.deb ...
+Unpacking libvorbisenc2:amd64 (1.3.7-1build2) ...
+Selecting previously unselected package libsndfile1:amd64.
+Preparing to unpack .../23-libsndfile1_1.0.31-2ubuntu0.4_amd64.deb ...
+Unpacking libsndfile1:amd64 (1.0.31-2ubuntu0.4) ...
+Setting up libexpat1:amd64 (2.4.7-1ubuntu0.13) ...
+Setting up libpsl5:amd64 (0.21.0-1.2build2) ...
+Setting up libogg0:amd64 (1.3.5-0ubuntu3) ...
+Setting up libbrotli1:amd64 (1.0.9-2ubuntu0.1) ...
+Setting up libnghttp2-14:amd64 (1.43.0-1ubuntu0.5) ...
+Setting up perl-modules-5.34 (5.34.0-3ubuntu1.11) ...
+Setting up libflac8:amd64 (1.3.3-2ubuntu0.2) ...
+Setting up libsasl2-modules-db:amd64 (2.1.27+dfsg2-3ubuntu1.4) ...
+Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build4) ...
+Setting up libopus0:amd64 (1.3.1-0.1build2) ...
+Setting up libvorbis0a:amd64 (1.3.7-1build2) ...
+Setting up libsasl2-2:amd64 (2.1.27+dfsg2-3ubuntu1.4) ...
+Setting up libssh-4:amd64 (0.9.6-2ubuntu0.22.04.9) ...
+Setting up git-man (1:2.34.1-1ubuntu1.20) ...
+Setting up libvorbisenc2:amd64 (1.3.7-1build2) ...
+Setting up libgdbm6:amd64 (1.23-1) ...
+Setting up libldap-2.5-0:amd64 (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Setting up libgdbm-compat4:amd64 (1.23-1) ...
+Setting up libsndfile1:amd64 (1.0.31-2ubuntu0.4) ...
+Setting up libperl5.34:amd64 (5.34.0-3ubuntu1.11) ...
+Setting up libcurl3-gnutls:amd64 (7.81.0-1ubuntu1.30) ...
+Setting up perl (5.34.0-3ubuntu1.11) ...
+Setting up liberror-perl (0.17029-1) ...
+Setting up git (1:2.34.1-1ubuntu1.20) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.8) ...
+
+=> Step 3: ARG RVC_COMMIT=81eed5e8f68b6bed1789f682fe78cdd324495afc
+
+=> Step 4: RUN git clone https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI /opt/rvc \
+    && cd /opt/rvc && git checkout ${RVC_COMMIT} && rm -rf .git RVCRealtimeVST docs
+Cloning into '/opt/rvc'...
+Note: switching to '81eed5e8f68b6bed1789f682fe78cdd324495afc'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 81eed5e 更新多说话人训练webui，提供cli命令 / Update the multi-speaker training WebUI and provide CLI commands
+
+=> Step 5: COPY docker/requirements.txt /tmp/requirements.txt
+
+=> Step 6: RUN pip install --no-cache-dir -r /tmp/requirements.txt
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting numpy==1.26.4 (from -r /tmp/requirements.txt (line 3))
+  Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting scipy==1.13.1 (from -r /tmp/requirements.txt (line 4))
+  Downloading http://pypi-mirror.modal.local:5555/simple/scipy/scipy-1.13.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+Collecting librosa==0.10.2 (from -r /tmp/requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/librosa/librosa-0.10.2-py3-none-any.whl.metadata (8.6 kB)
+Collecting huggingface-hub==0.26.5 (from -r /tmp/requirements.txt (line 6))
+  Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-0.26.5-py3-none-any.whl.metadata (13 kB)
+Collecting transformers==4.46.3 (from -r /tmp/requirements.txt (line 7))
+  Downloading http://pypi-mirror.modal.local:5555/simple/transformers/transformers-4.46.3-py3-none-any.whl.metadata (44 kB)
+Collecting soundfile==0.12.1 (from -r /tmp/requirements.txt (line 8))
+  Downloading http://pypi-mirror.modal.local:5555/simple/soundfile/soundfile-0.12.1-py2.py3-none-manylinux_2_31_x86_64.whl.metadata (14 kB)
+Collecting faiss-cpu==1.9.0 (from -r /tmp/requirements.txt (line 9))
+  Downloading http://pypi-mirror.modal.local:5555/simple/faiss-cpu/faiss_cpu-1.9.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.4 kB)
+Collecting av==13.1.0 (from -r /tmp/requirements.txt (line 10))
+  Downloading http://pypi-mirror.modal.local:5555/simple/av/av-13.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.4 kB)
+Collecting fastapi==0.115.6 (from -r /tmp/requirements.txt (line 11))
+  Downloading http://pypi-mirror.modal.local:5555/simple/fastapi/fastapi-0.115.6-py3-none-any.whl.metadata (27 kB)
+Collecting uvicorn==0.32.1 (from -r /tmp/requirements.txt (line 12))
+  Downloading http://pypi-mirror.modal.local:5555/simple/uvicorn/uvicorn-0.32.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting websockets==13.1 (from -r /tmp/requirements.txt (line 13))
+  Downloading http://pypi-mirror.modal.local:5555/simple/websockets/websockets-13.1-cp311-cp311-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+Collecting python-multipart==0.0.17 (from -r /tmp/requirements.txt (line 14))
+  Downloading http://pypi-mirror.modal.local:5555/simple/python-multipart/python_multipart-0.0.17-py3-none-any.whl.metadata (1.8 kB)
+Requirement already satisfied: pyyaml==6.0.2 in /opt/conda/lib/python3.11/site-packages (from -r /tmp/requirements.txt (line 15)) (6.0.2)
+Collecting tqdm==4.67.1 (from -r /tmp/requirements.txt (line 16))
+  Downloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.67.1-py3-none-any.whl.metadata (57 kB)
+Collecting audioread>=2.1.9 (from librosa==0.10.2->-r /tmp/requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/audioread/audioread-3.1.0-py3-none-any.whl.metadata (9.0 kB)
+Collecting scikit-learn>=0.20.0 (from librosa==0.10.2->-r /tmp/requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/scikit-learn/scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting joblib>=0.14 (from librosa==0.10.2->-r /tmp/requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/joblib/joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Requirement already satisfied: decorator>=4.3.0 in /opt/conda/lib/python3.11/site-packages (from librosa==0.10.2->-r /tmp/requirements.txt (line 5)) (5.1.1)
+Collecting numba>=0.51.0 (from librosa==0.10.2->-r /tmp/requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/numba/numba-0.68.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (2.8 kB)
+Collecting pooch>=1.1 (from librosa==0.10.2->-r /tmp/requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/pooch/pooch-1.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting soxr>=0.3.2 (from librosa==0.10.2->-r /tmp/requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/soxr/soxr-1.2.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.0 kB)
+Requirement already satisfied: typing-extensions>=4.1.1 in /opt/conda/lib/python3.11/site-packages (from librosa==0.10.2->-r /tmp/requirements.txt (line 5)) (4.12.2)
+Collecting lazy-loader>=0.1 (from librosa==0.10.2->-r /tmp/requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/lazy-loader/lazy_loader-0.6-py3-none-any.whl.metadata (6.0 kB)
+Collecting msgpack>=1.0 (from librosa==0.10.2->-r /tmp/requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/msgpack/msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Requirement already satisfied: filelock in /opt/conda/lib/python3.11/site-packages (from huggingface-hub==0.26.5->-r /tmp/requirements.txt (line 6)) (3.16.1)
+Requirement already satisfied: fsspec>=2023.5.0 in /opt/conda/lib/python3.11/site-packages (from huggingface-hub==0.26.5->-r /tmp/requirements.txt (line 6)) (2024.10.0)
+Requirement already satisfied: packaging>=20.9 in /opt/conda/lib/python3.11/site-packages (from huggingface-hub==0.26.5->-r /tmp/requirements.txt (line 6)) (24.1)
+Requirement already satisfied: requests in /opt/conda/lib/python3.11/site-packages (from huggingface-hub==0.26.5->-r /tmp/requirements.txt (line 6)) (2.32.3)
+Collecting regex!=2019.12.17 (from transformers==4.46.3->-r /tmp/requirements.txt (line 7))
+  Downloading http://pypi-mirror.modal.local:5555/simple/regex/regex-2026.12.8-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (42 kB)
+Collecting tokenizers<0.21,>=0.20 (from transformers==4.46.3->-r /tmp/requirements.txt (line 7))
+  Downloading http://pypi-mirror.modal.local:5555/simple/tokenizers/tokenizers-0.20.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+Collecting safetensors>=0.4.1 (from transformers==4.46.3->-r /tmp/requirements.txt (line 7))
+  Downloading http://pypi-mirror.modal.local:5555/simple/safetensors/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Requirement already satisfied: cffi>=1.0 in /opt/conda/lib/python3.11/site-packages (from soundfile==0.12.1->-r /tmp/requirements.txt (line 8)) (1.17.1)
+Collecting starlette<0.42.0,>=0.40.0 (from fastapi==0.115.6->-r /tmp/requirements.txt (line 11))
+  Downloading http://pypi-mirror.modal.local:5555/simple/starlette/starlette-0.41.3-py3-none-any.whl.metadata (6.0 kB)
+Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi==0.115.6->-r /tmp/requirements.txt (line 11))
+  Downloading http://pypi-mirror.modal.local:5555/simple/pydantic/pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Requirement already satisfied: click>=7.0 in /opt/conda/lib/python3.11/site-packages (from uvicorn==0.32.1->-r /tmp/requirements.txt (line 12)) (8.1.7)
+Collecting h11>=0.8 (from uvicorn==0.32.1->-r /tmp/requirements.txt (line 12))
+  Downloading http://pypi-mirror.modal.local:5555/simple/h11/h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Requirement already satisfied: pycparser in /opt/conda/lib/python3.11/site-packages (from cffi>=1.0->soundfile==0.12.1->-r /tmp/requirements.txt (line 8)) (2.22)
+Collecting cloudpickle>=3.0 (from joblib>=0.14->librosa==0.10.2->-r /tmp/requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/cloudpickle/cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting llvmlite<0.51,>=0.50.0dev0 (from numba>=0.51.0->librosa==0.10.2->-r /tmp/requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/llvmlite/llvmlite-0.50.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+Requirement already satisfied: platformdirs>=2.5.0 in /opt/conda/lib/python3.11/site-packages (from pooch>=1.1->librosa==0.10.2->-r /tmp/requirements.txt (line 5)) (4.3.6)
+Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r /tmp/requirements.txt (line 11))
+  Downloading http://pypi-mirror.modal.local:5555/simple/annotated-types/annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r /tmp/requirements.txt (line 11))
+  Downloading http://pypi-mirror.modal.local:5555/simple/pydantic-core/pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-extensions>=4.1.1 (from librosa==0.10.2->-r /tmp/requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.6->-r /tmp/requirements.txt (line 11))
+  Downloading http://pypi-mirror.modal.local:5555/simple/typing-inspection/typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Requirement already satisfied: charset-normalizer<4,>=2 in /opt/conda/lib/python3.11/site-packages (from requests->huggingface-hub==0.26.5->-r /tmp/requirements.txt (line 6)) (3.4.0)
+Requirement already satisfied: idna<4,>=2.5 in /opt/conda/lib/python3.11/site-packages (from requests->huggingface-hub==0.26.5->-r /tmp/requirements.txt (line 6)) (3.10)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /opt/conda/lib/python3.11/site-packages (from requests->huggingface-hub==0.26.5->-r /tmp/requirements.txt (line 6)) (2.2.3)
+Requirement already satisfied: certifi>=2017.4.17 in /opt/conda/lib/python3.11/site-packages (from requests->huggingface-hub==0.26.5->-r /tmp/requirements.txt (line 6)) (2024.8.30)
+Collecting narwhals>=2.0.1 (from scikit-learn>=0.20.0->librosa==0.10.2->-r /tmp/requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/narwhals/narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn>=0.20.0->librosa==0.10.2->-r /tmp/requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/threadpoolctl/threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting anyio<5,>=3.4.0 (from starlette<0.42.0,>=0.40.0->fastapi==0.115.6->-r /tmp/requirements.txt (line 11))
+  Downloading http://pypi-mirror.modal.local:5555/simple/anyio/anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/numpy/numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 888.9 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/scipy/scipy-1.13.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (38.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.6/38.6 MB 1.2 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/librosa/librosa-0.10.2-py3-none-any.whl (260 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-0.26.5-py3-none-any.whl (447 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/transformers/transformers-4.46.3-py3-none-any.whl (10.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.0/10.0 MB 1.1 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/soundfile/soundfile-0.12.1-py2.py3-none-manylinux_2_31_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 1.1 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/faiss-cpu/faiss_cpu-1.9.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (27.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 27.5/27.5 MB 239.0 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/av/av-13.1.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (34.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.0/34.0 MB 279.2 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/fastapi/fastapi-0.115.6-py3-none-any.whl (94 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/uvicorn/uvicorn-0.32.1-py3-none-any.whl (63 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/websockets/websockets-13.1-cp311-cp311-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (164 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/python-multipart/python_multipart-0.0.17-py3-none-any.whl (24 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.67.1-py3-none-any.whl (78 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/audioread/audioread-3.1.0-py3-none-any.whl (23 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/h11/h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/joblib/joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/lazy-loader/lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/msgpack/msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (480 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/numba/numba-0.68.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 430.3 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/pooch/pooch-1.9.0-py3-none-any.whl (67 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pydantic/pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pydantic-core/pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 393.2 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/regex/regex-2026.12.8-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (815 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 815.2/815.2 kB 118.9 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/safetensors/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/scikit-learn/scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 550.9 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/soxr/soxr-1.2.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (259 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/starlette/starlette-0.41.3-py3-none-any.whl (73 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/tokenizers/tokenizers-0.20.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 301.1 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/annotated-types/annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/anyio/anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/cloudpickle/cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/llvmlite/llvmlite-0.50.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (59.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.7/59.7 MB 796.9 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/narwhals/narwhals-2.31.0-py3-none-any.whl (510 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/threadpoolctl/threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/typing-inspection/typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Installing collected packages: websockets, typing-extensions, tqdm, threadpoolctl, safetensors, regex, python-multipart, numpy, narwhals, msgpack, llvmlite, lazy-loader, h11, cloudpickle, av, audioread, annotated-types, uvicorn, typing-inspection, soxr, soundfile, scipy, pydantic-core, pooch, numba, joblib, huggingface-hub, faiss-cpu, anyio, tokenizers, starlette, scikit-learn, pydantic, transformers, librosa, fastapi
+  Attempting uninstall: typing-extensions
+    Found existing installation: typing_extensions 4.12.2
+    Uninstalling typing_extensions-4.12.2:
+      Successfully uninstalled typing_extensions-4.12.2
+  Attempting uninstall: tqdm
+    Found existing installation: tqdm 4.66.5
+    Uninstalling tqdm-4.66.5:
+      Successfully uninstalled tqdm-4.66.5
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.1.2
+    Uninstalling numpy-2.1.2:
+      Successfully uninstalled numpy-2.1.2
+Successfully installed annotated-types-0.8.0 anyio-4.16.0 audioread-3.1.0 av-13.1.0 cloudpickle-3.1.3 faiss-cpu-1.9.0 fastapi-0.115.6 h11-0.16.0 huggingface-hub-0.26.5 joblib-1.6.0 lazy-loader-0.6 librosa-0.10.2 llvmlite-0.50.0 msgpack-1.2.4 narwhals-2.31.0 numba-0.68.1 numpy-1.26.4 pooch-1.9.0 pydantic-2.14.4 pydantic-core-2.50.5 python-multipart-0.0.17 regex-2026.12.8 safetensors-0.8.0 scikit-learn-1.9.1 scipy-1.13.1 soundfile-0.12.1 soxr-1.2.0 starlette-0.41.3 threadpoolctl-3.8.0 tokenizers-0.20.3 tqdm-4.67.1 transformers-4.46.3 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.32.1 websockets-13.1
+
+=> Step 7: ENV RVC_DIR=/opt/rvc PYTHONPATH=/opt/app
+
+=> Step 8: COPY docker/download_models.py /opt/app/download_models.py
+
+=> Step 9: RUN python /opt/app/download_models.py
+weights downloaded
+
+=> Step 10: ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+
+=> Step 11: COPY server /opt/app/server
+
+=> Step 12: COPY config /opt/app/config
+
+=> Step 13: WORKDIR /opt/app
+Saving image...
+Image saved, took 3.09s
+
+Built image im-ErGMOxwuvLAIGxRkSuwd4H in 56.41s
+
+
+Building image im-WQ8hKkCF9DMiWGizPM45TS
+
+=> Step 0: FROM base
+
+=> Step 1: ENV ZV_ENV=staging
+
+=> Step 2: ENV ZV_SESSIONS_PER_GPU=5
+
+=> Step 3: ENV PYTHONPATH=/opt/app
+
+=> Step 4: ENV ZV_CONFIG_OVERRIDE=''
+Saving image...
+Image saved, took 859.26ms
+
+Built image im-WQ8hKkCF9DMiWGizPM45TS in 3.32s
+
+
+Building image im-p7JltrAUFEJy6xepIfq6i9
+
+=> Step 0: FROM base
+
+=> Step 1: COPY /.requirements.txt /.requirements.txt
+
+=> Step 2: RUN python -m pip install -r /.requirements.txt
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting nara_wpe==0.0.11 (from -r /.requirements.txt (line 4))
+  Downloading http://pypi-mirror.modal.local:5555/simple/nara-wpe/nara_wpe-0.0.11-py3-none-any.whl.metadata (6.1 kB)
+Collecting omegaconf==2.3.0 (from -r /.requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/omegaconf/omegaconf-2.3.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting resampy==0.4.3 (from -r /.requirements.txt (line 6))
+  Downloading http://pypi-mirror.modal.local:5555/simple/resampy/resampy-0.4.3-py3-none-any.whl.metadata (3.0 kB)
+Collecting tabulate==0.9.0 (from -r /.requirements.txt (line 7))
+  Downloading http://pypi-mirror.modal.local:5555/simple/tabulate/tabulate-0.9.0-py3-none-any.whl.metadata (34 kB)
+Collecting rich==13.9.4 (from -r /.requirements.txt (line 8))
+  Downloading http://pypi-mirror.modal.local:5555/simple/rich/rich-13.9.4-py3-none-any.whl.metadata (18 kB)
+Collecting celluloid==0.2.0 (from -r /.requirements.txt (line 9))
+  Downloading http://pypi-mirror.modal.local:5555/simple/celluloid/celluloid-0.2.0-py3-none-any.whl.metadata (4.8 kB)
+Collecting matplotlib==3.9.2 (from -r /.requirements.txt (line 10))
+  Downloading http://pypi-mirror.modal.local:5555/simple/matplotlib/matplotlib-3.9.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Collecting pandas==2.2.3 (from -r /.requirements.txt (line 11))
+  Downloading http://pypi-mirror.modal.local:5555/simple/pandas/pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+Collecting ptflops==0.7.4 (from -r /.requirements.txt (line 12))
+  Downloading http://pypi-mirror.modal.local:5555/simple/ptflops/ptflops-0.7.4-py3-none-any.whl.metadata (9.4 kB)
+Requirement already satisfied: packaging in /opt/conda/lib/python3.11/site-packages (from -r /.requirements.txt (line 13)) (24.1)
+Requirement already satisfied: numpy==1.26.4 in /opt/conda/lib/python3.11/site-packages (from -r /.requirements.txt (line 14)) (1.26.4)
+Requirement already satisfied: scipy==1.13.1 in /opt/conda/lib/python3.11/site-packages (from -r /.requirements.txt (line 15)) (1.13.1)
+Requirement already satisfied: tqdm in /opt/conda/lib/python3.11/site-packages (from nara_wpe==0.0.11->-r /.requirements.txt (line 4)) (4.67.1)
+Requirement already satisfied: soundfile in /opt/conda/lib/python3.11/site-packages (from nara_wpe==0.0.11->-r /.requirements.txt (line 4)) (0.12.1)
+Collecting bottleneck (from nara_wpe==0.0.11->-r /.requirements.txt (line 4))
+  Downloading http://pypi-mirror.modal.local:5555/simple/bottleneck/bottleneck-1.6.1-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.2 kB)
+Requirement already satisfied: click in /opt/conda/lib/python3.11/site-packages (from nara_wpe==0.0.11->-r /.requirements.txt (line 4)) (8.1.7)
+Collecting antlr4-python3-runtime==4.9.* (from omegaconf==2.3.0->-r /.requirements.txt (line 5))
+  Downloading http://pypi-mirror.modal.local:5555/simple/antlr4-python3-runtime/antlr4-python3-runtime-4.9.3.tar.gz (117 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: PyYAML>=5.1.0 in /opt/conda/lib/python3.11/site-packages (from omegaconf==2.3.0->-r /.requirements.txt (line 5)) (6.0.2)
+Requirement already satisfied: numba>=0.53 in /opt/conda/lib/python3.11/site-packages (from resampy==0.4.3->-r /.requirements.txt (line 6)) (0.68.1)
+Collecting markdown-it-py>=2.2.0 (from rich==13.9.4->-r /.requirements.txt (line 8))
+  Downloading http://pypi-mirror.modal.local:5555/simple/markdown-it-py/markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /opt/conda/lib/python3.11/site-packages (from rich==13.9.4->-r /.requirements.txt (line 8)) (2.18.0)
+Collecting contourpy>=1.0.1 (from matplotlib==3.9.2->-r /.requirements.txt (line 10))
+  Downloading http://pypi-mirror.modal.local:5555/simple/contourpy/contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib==3.9.2->-r /.requirements.txt (line 10))
+  Downloading http://pypi-mirror.modal.local:5555/simple/cycler/cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.9.2->-r /.requirements.txt (line 10))
+  Downloading http://pypi-mirror.modal.local:5555/simple/fonttools/fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.9.2->-r /.requirements.txt (line 10))
+  Downloading http://pypi-mirror.modal.local:5555/simple/kiwisolver/kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Requirement already satisfied: pillow>=8 in /opt/conda/lib/python3.11/site-packages (from matplotlib==3.9.2->-r /.requirements.txt (line 10)) (10.2.0)
+Collecting pyparsing>=2.3.1 (from matplotlib==3.9.2->-r /.requirements.txt (line 10))
+  Downloading http://pypi-mirror.modal.local:5555/simple/pyparsing/pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib==3.9.2->-r /.requirements.txt (line 10))
+  Downloading http://pypi-mirror.modal.local:5555/simple/python-dateutil/python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Requirement already satisfied: pytz>=2020.1 in /opt/conda/lib/python3.11/site-packages (from pandas==2.2.3->-r /.requirements.txt (line 11)) (2024.2)
+Collecting tzdata>=2022.7 (from pandas==2.2.3->-r /.requirements.txt (line 11))
+  Downloading http://pypi-mirror.modal.local:5555/simple/tzdata/tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Requirement already satisfied: torch>=2.0 in /opt/conda/lib/python3.11/site-packages (from ptflops==0.7.4->-r /.requirements.txt (line 12)) (2.5.1+cu121)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich==13.9.4->-r /.requirements.txt (line 8))
+  Downloading http://pypi-mirror.modal.local:5555/simple/mdurl/mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Requirement already satisfied: llvmlite<0.51,>=0.50.0dev0 in /opt/conda/lib/python3.11/site-packages (from numba>=0.53->resampy==0.4.3->-r /.requirements.txt (line 6)) (0.50.0)
+Requirement already satisfied: filelock in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (3.16.1)
+Requirement already satisfied: typing-extensions>=4.8.0 in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (4.16.0)
+Requirement already satisfied: networkx in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (3.4.2)
+Requirement already satisfied: jinja2 in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (3.1.4)
+Requirement already satisfied: fsspec in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (2024.10.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.1.105 in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (12.1.105)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.1.105 in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (12.1.105)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.1.105 in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (12.1.105)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.1.3.1 in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (12.1.3.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.0.2.54 in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (11.0.2.54)
+Requirement already satisfied: nvidia-curand-cu12==10.3.2.106 in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (10.3.2.106)
+Requirement already satisfied: nvidia-cusolver-cu12==11.4.5.107 in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (11.4.5.107)
+Requirement already satisfied: nvidia-cusparse-cu12==12.1.0.106 in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (12.1.0.106)
+Requirement already satisfied: nvidia-nccl-cu12==2.21.5 in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (2.21.5)
+Requirement already satisfied: nvidia-nvtx-cu12==12.1.105 in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (12.1.105)
+Requirement already satisfied: triton==3.1.0 in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (3.1.0)
+Requirement already satisfied: sympy==1.13.1 in /opt/conda/lib/python3.11/site-packages (from torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (1.13.1)
+Requirement already satisfied: nvidia-nvjitlink-cu12 in /opt/conda/lib/python3.11/site-packages (from nvidia-cusolver-cu12==11.4.5.107->torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (12.1.105)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /opt/conda/lib/python3.11/site-packages (from sympy==1.13.1->torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (1.3.0)
+INFO: pip is looking at multiple versions of bottleneck to determine which version is compatible with other requirements. This could take a while.
+Collecting bottleneck (from nara_wpe==0.0.11->-r /.requirements.txt (line 4))
+  Downloading http://pypi-mirror.modal.local:5555/simple/bottleneck/bottleneck-1.6.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.2 kB)
+Requirement already satisfied: cffi>=1.0 in /opt/conda/lib/python3.11/site-packages (from soundfile->nara_wpe==0.0.11->-r /.requirements.txt (line 4)) (1.17.1)
+Requirement already satisfied: pycparser in /opt/conda/lib/python3.11/site-packages (from cffi>=1.0->soundfile->nara_wpe==0.0.11->-r /.requirements.txt (line 4)) (2.22)
+Requirement already satisfied: MarkupSafe>=2.0 in /opt/conda/lib/python3.11/site-packages (from jinja2->torch>=2.0->ptflops==0.7.4->-r /.requirements.txt (line 12)) (3.0.2)
+Downloading http://pypi-mirror.modal.local:5555/simple/nara-wpe/nara_wpe-0.0.11-py3-none-any.whl (34 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/omegaconf/omegaconf-2.3.0-py3-none-any.whl (79 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/resampy/resampy-0.4.3-py3-none-any.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 91.9 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/tabulate/tabulate-0.9.0-py3-none-any.whl (35 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/rich/rich-13.9.4-py3-none-any.whl (242 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/celluloid/celluloid-0.2.0-py3-none-any.whl (5.4 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/matplotlib/matplotlib-3.9.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.3/8.3 MB 111.0 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/pandas/pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 507.3 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/ptflops/ptflops-0.7.4-py3-none-any.whl (19 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/contourpy/contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/cycler/cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/fonttools/fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 1.5 GB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/kiwisolver/kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 317.1 MB/s eta 0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/markdown-it-py/markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pyparsing/pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/python-dateutil/python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/tzdata/tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/bottleneck/bottleneck-1.6.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (375 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/mdurl/mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Building wheels for collected packages: antlr4-python3-runtime
+  Building wheel for antlr4-python3-runtime (setup.py): started
+  Building wheel for antlr4-python3-runtime (setup.py): finished with status 'done'
+  Created wheel for antlr4-python3-runtime: filename=antlr4_python3_runtime-4.9.3-py3-none-any.whl size=144554 sha256=cbcc85d5e6de439d73dad6dd1d65d046b2cf3d929eabbd249679bde01bb697e3
+  Stored in directory: /tmp/pip-ephem-wheel-cache-m22t9_1l/wheels/29/da/7b/136088a164518218ec530901d5f4e2c557f6135c3da6bf56ef
+Successfully built antlr4-python3-runtime
+Installing collected packages: antlr4-python3-runtime, tzdata, tabulate, pyparsing, omegaconf, mdurl, kiwisolver, fonttools, cycler, contourpy, bottleneck, resampy, python-dateutil, markdown-it-py, rich, pandas, nara_wpe, matplotlib, ptflops, celluloid
+Successfully installed antlr4-python3-runtime-4.9.3 bottleneck-1.6.0 celluloid-0.2.0 contourpy-1.3.3 cycler-0.12.1 fonttools-4.69.1 kiwisolver-1.5.1 markdown-it-py-4.3.0 matplotlib-3.9.2 mdurl-0.1.2 nara_wpe-0.0.11 omegaconf-2.3.0 pandas-2.2.3 ptflops-0.7.4 pyparsing-3.3.3 python-dateutil-4.0.0 resampy-0.4.3 rich-13.9.4 tabulate-0.9.0 tzdata-2026.6
+Saving image...
+Image saved, took 1.48s
+
+Built image im-p7JltrAUFEJy6xepIfq6i9 in 13.12s
+
+
+Building image im-y9HcZQwjCbWBwlXysPJTKn
+
+=> Step 0: FROM base
+
+=> Step 1: RUN pip install --no-cache-dir --no-deps resemble-enhance==0.0.1
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting resemble-enhance==0.0.1
+  Downloading http://pypi-mirror.modal.local:5555/simple/resemble-enhance/resemble_enhance-0.0.1-py3-none-any.whl.metadata (3.4 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/resemble-enhance/resemble_enhance-0.0.1-py3-none-any.whl (57 kB)
+Installing collected packages: resemble-enhance
+Successfully installed resemble-enhance-0.0.1
+
+=> Step 2: RUN HF_HUB_OFFLINE=0 python /opt/app/download_models.py restore
+
+[1AFetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]
+[1AFetching 3 files:  33%|███▎      | 1/3 [00:05<00:11,  5.69s/it]
+[1AFetching 3 files: 100%|██████████| 3/3 [00:05<00:00,  1.90s/it]
+weights downloaded
+Saving image...
+Image saved, took 2.16s
+
+Built image im-y9HcZQwjCbWBwlXysPJTKn in 11.99s
+
+
+Building image im-T3j8LbZkG3YKAYw5eWeLoF
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 1.00s
+
+Built image im-T3j8LbZkG3YKAYw5eWeLoF in 3.04s
+
+
+Building image im-tgT5pWwBEYZFZbLDwj7d9f
+
+=> Step 0: FROM base
+
+=> Step 1: ENV PYTHONPATH=/opt/app:/opt/stubs
+Saving image...
+Image saved, took 2.87s
+
+Built image im-tgT5pWwBEYZFZbLDwj7d9f in 6.88s
+
+
+✓ Created objects.
+├── ✓ Uploaded C:\Users\aa\zaravoice-server\modal_app.py
+├── ✓ Uploaded C:\Users\aa\zaravoice-server\tests\data\speech_60s.wav
+├── ✓ Uploaded C:\Users\aa\zaravoice-server\config
+├── ✓ Uploaded C:\Users\aa\zaravoice-server\zvclient
+├── ✓ Uploaded C:\Users\aa\zaravoice-server\server
+├── ✓ Uploaded C:\Users\aa\zaravoice-server
+├── ✓ Created Function api
+│   └── https://cap2020202020--zaravoice-staging-api.eu-west.modal.run 
+│       (unauthenticated)
+├── ✓ Created Function housekeeping.
+├── ✓ Created Function remove_preset.
+├── ✓ Created Function loadtest.
+├── ✓ Created Function Live.*.
+├── ✓ Uploaded C:\Users\aa\zaravoice-server\docker\stubs
+└── ✓ Created Function Trainer.*.
+✓ App deployed in 111.503s! 🎉
+
+View Deployment: 
+https://modal.com/apps/cap2020202020/main/deployed/zaravoice-staging
+Deploying zaravoice-staging (first build ~15-25 min, later ~1-2 min)...
+  API:  https://cap2020202020--zaravoice-staging-api.eu-west.modal.run
+  Live: https://cap2020202020--zaravoice-staging-live.eu-west.modal.run
+Preparing fast wake-up snapshots (live + trainer, ~2-3 min, about $0.05-0.10)...
+  live: ready in 26.6 s on NVIDIA A10
+  trainer: ready in 35.5 s on NVIDIA A10
+Deployed. Nothing keeps running: GPUs start on demand and stop after their idle time.

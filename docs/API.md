@@ -120,12 +120,12 @@ container). Never contains secrets or user data.
   "ok": true, "service": "zaravoice", "version": "1.0.0", "time": 1796803099.2,
   "settings": {"env": "prod", "usage_callbacks": true, "token_max_ttl_s": 900, "max_session_s": 14400,
                "resume_grace_s": 60, "report_every_s": 30, "max_upload_mb": 200, "max_voices_per_user": 10,
-               "sessions_per_gpu": 4, "secret_configured": true, "secret_rotation_in_progress": false},
+               "sessions_per_gpu": 5, "secret_configured": true, "secret_rotation_in_progress": false},
   "stats": {"live_sessions": 3, "voices_in_progress": 1,
             "outbox": {"pending": 0, "dead": 0, "delivered_recent": 412}},
   "container": "…", "region": "eu-west-1", "app": "zaravoice-prod",
   "live_url": "https://cap2020202020--zaravoice-prod-live.eu-west.modal.run",
-  "deploy": {"region": "eu", "live_gpus": ["L4", "A10"], "train_gpus": ["A10", "L4"], "sessions_per_gpu": 4,
+  "deploy": {"region": "eu", "live_gpus": ["L4", "A10"], "train_gpus": ["A10", "L4"], "sessions_per_gpu": 5,
              "live_max_containers": 5, "train_max_containers": 2, "warm": {"enabled": false, ...}}
 }
 ```
@@ -245,7 +245,7 @@ limiter. **There is no noise suppression on the server: the app runs RNNoise bef
 
 ### 5.1 Wake the GPU early (recommended)
 
-`GET {live}/v1/live/wake?token=<live token>` → `{"ok": true, "gpu": "NVIDIA L4", "active_sessions": 0, "capacity": 4}`.
+`GET {live}/v1/live/wake?token=<live token>` → `{"ok": true, "gpu": "NVIDIA L4", "active_sessions": 0, "capacity": 5}`.
 Call it **when the Voice tab opens**, not when the user presses Start: a sleeping GPU takes ~10 s to wake
 (memory snapshot), so Start is then instant. Waking costs ~2.5 GPU-minutes if nobody talks (~$0.04).
 

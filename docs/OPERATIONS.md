@@ -41,7 +41,7 @@ the memory snapshots right away (`prime`, ~$0.05-0.10): without it, the first cu
 | `routing_region` | where web traffic enters Modal (`eu-west` = Dublin) | eu-west |
 | `live_gpus` | GPU types for live sessions, in order of preference (fallback list) | ["L4", "A10"] |
 | `train_gpus` | GPU types for making voices | ["A10", "L4"] |
-| `sessions_per_gpu` | live sessions one GPU takes before a new GPU starts (measured, see REPORT) | 4 |
+| `sessions_per_gpu` | live sessions one GPU takes before a new GPU starts (measured: L4 keeps up with 6, A10 with 8; see REPORT) | 5 |
 | `live_max_containers` | **spending cap**: most live GPUs at once (→ at most `sessions_per_gpu × this` sessions; more get `BUSY`) | 2 / 5 |
 | `train_max_containers` | most GPUs making voices at once (more uploads wait in the queue) | 1 / 2 |
 | `api_max_containers` | CPU API containers | 2 / 4 |
@@ -86,7 +86,7 @@ during the switch. If the secret has leaked: do the same without waiting.
 * The caps in `config/<env>.json` limit the worst case per hour: prod with 5 live + 2 trainer GPUs costs at
   most about 7 × $1.30 = **$9 per hour** even if something goes wrong.
 * What it costs per customer: a live GPU costs ~$1.0-1.3/hour (L4/A10 in Europe incl. CPU and memory) and
-  serves `sessions_per_gpu` customers, so ~$0.25-0.35 per customer-hour when full; making a voice ≈ $0.02-0.04.
+  serves `sessions_per_gpu` (5) customers, so ~$0.20-0.26 per customer-hour when full; making a voice ≈ $0.02-0.04.
 
 ## 5. Add a new preset voice (licensed recordings)
 
