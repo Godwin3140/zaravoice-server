@@ -7,3 +7,6 @@ results/*.wav
 results/audio/
 .pytest_cache/
 *.tmp
+
+# Claude Code personal settings
+.claude/settings.local.json
