@@ -267,7 +267,7 @@ def cmd_stop_all(a):
             cid = v.get("container_id") or v.get("task_id") or v.get("id")
             if cid:
                 print(f"  stopping container {cid}")
-                modal("container", "stop", cid, check=False, capture=True)
+                modal("container", "stop", "-y", cid, check=False, capture=True)
     time.sleep(3)
     left = [c for env in envs for c in _containers(env)]
     print("Nothing is running." if not left else f"Still stopping: {len(left)} container(s); check again soon.")
