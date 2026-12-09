@@ -1,0 +1,404 @@
+{
+ "started": "2026-12-09T10:23:41",
+ "steps": {
+  "1_health": {
+   "http": 200,
+   "seconds": 4.93,
+   "live_url": "https://cap2020202020--zaravoice-staging-live.eu-west.modal.run"
+  },
+  "2_clean_upload": {
+   "http": 202,
+   "upload_request_s": 5.5,
+   "upload_to_ready_s": 81.8,
+   "status": "ready",
+   "quality": "Great quality \u2713",
+   "server_timings": {
+    "decode_s": 0.22,
+    "check_s": 0.57,
+    "queue_s": 38.0,
+    "prepare_s": 0.6,
+    "index_s": 0.1,
+    "train_s": 34.1,
+    "total_s": 36.3,
+    "upload_to_ready_s": 74.3
+   },
+   "stages": [
+    [
+     0.5,
+     "queued",
+     0
+    ],
+    [
+     34.7,
+     "training",
+     30
+    ],
+    [
+     39.4,
+     "training",
+     33
+    ],
+    [
+     40.9,
+     "training",
+     36
+    ],
+    [
+     42.5,
+     "training",
+     39
+    ],
+    [
+     44.0,
+     "training",
+     42
+    ],
+    [
+     45.6,
+     "training",
+     45
+    ],
+    [
+     47.1,
+     "training",
+     48
+    ],
+    [
+     48.7,
+     "training",
+     51
+    ],
+    [
+     50.2,
+     "training",
+     54
+    ],
+    [
+     51.8,
+     "training",
+     57
+    ],
+    [
+     53.4,
+     "training",
+     60
+    ],
+    [
+     55.1,
+     "training",
+     63
+    ],
+    [
+     56.7,
+     "training",
+     66
+    ],
+    [
+     58.2,
+     "training",
+     69
+    ],
+    [
+     59.9,
+     "training",
+     72
+    ],
+    [
+     61.5,
+     "training",
+     75
+    ],
+    [
+     63.1,
+     "training",
+     78
+    ],
+    [
+     64.6,
+     "training",
+     81
+    ],
+    [
+     66.2,
+     "training",
+     84
+    ],
+    [
+     67.8,
+     "training",
+     87
+    ],
+    [
+     69.4,
+     "saving",
+     92
+    ],
+    [
+     76.3,
+     "ready",
+     100
+    ]
+   ]
+  },
+  "3_noisy_upload": {
+   "http": 202,
+   "upload_to_ready_s": 52.6,
+   "status": "ready",
+   "quality_before": "Too noisy",
+   "score_before": 36,
+   "quality_after": "Great quality \u2713",
+   "score_after": 99,
+   "restored": true,
+   "server_timings": {
+    "decode_s": 0.02,
+    "check_s": 0.04,
+    "queue_s": 5.1,
+    "restore_s": 4.0,
+    "prepare_s": 0.4,
+    "index_s": 0.0,
+    "train_s": 33.7,
+    "total_s": 40.1,
+    "upload_to_ready_s": 45.2
+   },
+   "error": null,
+   "stages": [
+    [
+     0.6,
+     "queued",
+     0
+    ],
+    [
+     2.1,
+     "restoring",
+     10
+    ],
+    [
+     7.3,
+     "training",
+     30
+    ],
+    [
+     10.7,
+     "training",
+     33
+    ],
+    [
+     12.3,
+     "training",
+     36
+    ],
+    [
+     13.8,
+     "training",
+     39
+    ],
+    [
+     15.4,
+     "training",
+     42
+    ],
+    [
+     16.9,
+     "training",
+     45
+    ],
+    [
+     18.5,
+     "training",
+     48
+    ],
+    [
+     20.0,
+     "training",
+     51
+    ],
+    [
+     21.6,
+     "training",
+     54
+    ],
+    [
+     23.1,
+     "training",
+     57
+    ],
+    [
+     24.7,
+     "training",
+     60
+    ],
+    [
+     26.3,
+     "training",
+     63
+    ],
+    [
+     27.9,
+     "training",
+     66
+    ],
+    [
+     29.4,
+     "training",
+     69
+    ],
+    [
+     31.0,
+     "training",
+     72
+    ],
+    [
+     32.5,
+     "training",
+     75
+    ],
+    [
+     34.1,
+     "training",
+     78
+    ],
+    [
+     35.6,
+     "training",
+     81
+    ],
+    [
+     38.7,
+     "training",
+     84
+    ],
+    [
+     40.3,
+     "training",
+     87
+    ],
+    [
+     41.8,
+     "saving",
+     92
+    ],
+    [
+     47.3,
+     "ready",
+     100
+    ]
+   ]
+  },
+  "4_short_upload": {
+   "http": 422,
+   "seconds": 1.0,
+   "reason": "TOO_SHORT",
+   "tip": "Record or upload at least 15 seconds of you speaking (20-30 s is best)."
+  },
+  "5_live": {
+   "connect_s": 41.53,
+   "ready_s": 45.61,
+   "gpu": "NVIDIA L4",
+   "resumed": false,
+   "ended": {
+    "type": "ended",
+    "reason": "client_stop",
+    "seconds_used": 40.0
+   },
+   "received": 160,
+   "rtt_ms_median": 207.5,
+   "rtt_ms_p95": 298.3,
+   "server_ms_median": 54.1,
+   "server_ms_p95": 57.8,
+   "gpu_ms_median": 41.1,
+   "dropped": 0,
+   "gated": 0,
+   "network_rtt_ms_median": 152.5,
+   "network_rtt_ms_p10_p90": [
+    146.3,
+    211.6
+   ]
+  },
+  "6_resume": {
+   "first_sent": 40,
+   "resumed": true,
+   "used_at_resume": 10.0,
+   "reconnect_ready_s": 1.25,
+   "ended": {
+    "type": "ended",
+    "reason": "client_stop",
+    "seconds_used": 20.0
+   }
+  },
+  "7_out_of_minutes": {
+   "error": "OUT_OF_MINUTES",
+   "received": 20
+  },
+  "8_security": {
+   "other_user": "VOICE_NOT_FOUND",
+   "unsigned": "BAD_TOKEN",
+   "other_user_status_http": 404
+  },
+  "9_callbacks": {
+   "billed": {},
+   "events": 0,
+   "bad_signatures": 0,
+   "duplicates": 0,
+   "types": {
+    "e2e-main-208d2e": [],
+    "e2e-resume-208d2e": [],
+    "e2e-oom-208d2e": []
+   }
+  },
+  "9b_usage_endpoint": {
+   "sessions": {
+    "e2e-main-208d2e": 40.0,
+    "e2e-oom-208d2e": 5.0,
+    "e2e-resume-208d2e": 20.0
+   }
+  },
+  "11_cold_wake": {
+   "runs": [
+    {
+     "ready_s": 3.19,
+     "first_reply_ms": 267.2,
+     "gpu": "NVIDIA L4"
+    },
+    {
+     "ready_s": 2.07,
+     "first_reply_ms": 255.4,
+     "gpu": "NVIDIA L4"
+    }
+   ]
+  }
+ },
+ "ok": {
+  "health ok": true,
+  "health has no secrets": true,
+  "clean sample -> ready": true,
+  "noisy sample restored -> ready (or clear rejection)": true,
+  "too short -> rejected with reason + tip": true,
+  "rejected sample left no voice": true,
+  "live: every chunk answered": true,
+  "live: ended by client stop, 40 s metered": true,
+  "resume: same session continued": true,
+  "resume: total 20 s, not charged twice": true,
+  "out of minutes stops the session at 5 s": true,
+  "another user cannot use the voice": true,
+  "unsigned token refused": true,
+  "callbacks: main session billed 40 s": false,
+  "callbacks: resumed session billed 20 s once": false,
+  "callbacks: out-of-minutes session billed 5 s": false,
+  "callbacks: all signed correctly": true,
+  "callbacks: progress reported during the 40 s session": false,
+  "usage endpoint agrees with callbacks": false,
+  "delete v_clean_208d2e: gone": true,
+  "delete v_noisy_208d2e: gone": true,
+  "user has no voices left": true,
+  "cold wake-up under 30 s": true
+ },
+ "finished": "2026-12-09T10:32:11",
+ "passed": 18,
+ "failed": [
+  "callbacks: main session billed 40 s",
+  "callbacks: resumed session billed 20 s once",
+  "callbacks: out-of-minutes session billed 5 s",
+  "callbacks: progress reported during the 40 s session",
+  "usage endpoint agrees with callbacks"
+ ]
+}

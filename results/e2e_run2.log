@@ -1,0 +1,83 @@
+[1_health] http=200, seconds=4.93, live_url=https://cap2020202020--zaravoice-staging-live.eu-west.modal.run
+   PASS  health ok 
+   PASS  health has no secrets 
+       0.5s queued 0%
+      34.7s training 30%
+      39.4s training 33%
+      40.9s training 36%
+      42.5s training 39%
+      44.0s training 42%
+      45.6s training 45%
+      47.1s training 48%
+      48.7s training 51%
+      50.2s training 54%
+      51.8s training 57%
+      53.4s training 60%
+      55.1s training 63%
+      56.7s training 66%
+      58.2s training 69%
+      59.9s training 72%
+      61.5s training 75%
+      63.1s training 78%
+      64.6s training 81%
+      66.2s training 84%
+      67.8s training 87%
+      69.4s saving 92%
+      76.3s ready 100%
+[2_clean_upload] http=202, upload_request_s=5.5, upload_to_ready_s=81.8, status=ready, quality=Great quality ✓
+   PASS  clean sample -> ready 
+       0.6s queued 0%
+       2.1s restoring 10%
+       7.3s training 30%
+      10.7s training 33%
+      12.3s training 36%
+      13.8s training 39%
+      15.4s training 42%
+      16.9s training 45%
+      18.5s training 48%
+      20.0s training 51%
+      21.6s training 54%
+      23.1s training 57%
+      24.7s training 60%
+      26.3s training 63%
+      27.9s training 66%
+      29.4s training 69%
+      31.0s training 72%
+      32.5s training 75%
+      34.1s training 78%
+      35.6s training 81%
+      38.7s training 84%
+      40.3s training 87%
+      41.8s saving 92%
+      47.3s ready 100%
+[3_noisy_upload] http=202, upload_to_ready_s=52.6, status=ready, quality_before=Too noisy, score_before=36, quality_after=Great quality ✓, score_after=99, restored=True, error=None
+   PASS  noisy sample restored -> ready (or clear rejection) 
+[4_short_upload] http=422, seconds=1.0, reason=TOO_SHORT, tip=Record or upload at least 15 seconds of you speaking (20-30 s is best).
+   PASS  too short -> rejected with reason + tip 
+   PASS  rejected sample left no voice 
+[5_live] connect_s=41.53, ready_s=45.61, gpu=NVIDIA L4, resumed=False, received=160, rtt_ms_median=207.5, rtt_ms_p95=298.3, server_ms_median=54.1, server_ms_p95=57.8, gpu_ms_median=41.1, dropped=0, gated=0, network_rtt_ms_median=152.5
+   PASS  live: every chunk answered 160/160
+   PASS  live: ended by client stop, 40 s metered 
+[6_resume] first_sent=40, resumed=True, used_at_resume=10.0, reconnect_ready_s=1.25
+   PASS  resume: same session continued 
+   PASS  resume: total 20 s, not charged twice 
+[7_out_of_minutes] error=OUT_OF_MINUTES, received=20
+   PASS  out of minutes stops the session at 5 s 
+[8_security] other_user=VOICE_NOT_FOUND, unsigned=BAD_TOKEN, other_user_status_http=404
+   PASS  another user cannot use the voice 
+   PASS  unsigned token refused 
+[9_callbacks] events=0, bad_signatures=0, duplicates=0
+   FAIL  callbacks: main session billed 40 s 
+   FAIL  callbacks: resumed session billed 20 s once 
+   FAIL  callbacks: out-of-minutes session billed 5 s 
+   PASS  callbacks: all signed correctly 
+   FAIL  callbacks: progress reported during the 40 s session 
+[9b_usage_endpoint] 
+   FAIL  usage endpoint agrees with callbacks 
+   PASS  delete v_clean_208d2e: gone 
+   PASS  delete v_noisy_208d2e: gone 
+   PASS  user has no voices left 
+[11_cold_wake] 
+   PASS  cold wake-up under 30 s 
+
+18/23 checks passed. Failed: ['callbacks: main session billed 40 s', 'callbacks: resumed session billed 20 s once', 'callbacks: out-of-minutes session billed 5 s', 'callbacks: progress reported during the 40 s session', 'usage endpoint agrees with callbacks'].  Results: C:\Users\aa\zaravoice-server\results\e2e_staging_20261209_103211.json

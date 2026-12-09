@@ -1,0 +1,15 @@
+{
+  "_comment": "Deploy-time settings for zaravoice-staging. Change, then `zv deploy staging`. See docs/OPERATIONS.md.",
+  "region": "eu",
+  "routing_region": "eu-west",
+  "live_gpus": ["L4", "A10"],
+  "train_gpus": ["A10", "L4"],
+  "sessions_per_gpu": 4,
+  "live_max_containers": 2,
+  "train_max_containers": 1,
+  "api_max_containers": 2,
+  "live_idle_s": 120,
+  "train_idle_s": 60,
+  "live_timeout_s": 15300,
+  "warm": {"enabled": false, "min_containers": 1, "hours_utc": [7, 22], "weekdays": [0, 1, 2, 3, 4, 5, 6]}
+}

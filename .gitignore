@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.zv/
+presets_src/
+results/*.wav
+results/audio/
+.pytest_cache/
+*.tmp

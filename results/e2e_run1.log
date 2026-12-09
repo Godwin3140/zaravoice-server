@@ -1,0 +1,60 @@
+[1_health] http=200, seconds=1.07, live_url=https://cap2020202020--zaravoice-staging-live.eu-west.modal.run
+   PASS  health ok 
+   PASS  health has no secrets 
+       0.5s queued 0%
+       2.0s preparing 5%
+       3.6s training 30%
+       6.6s training 33%
+       8.1s training 36%
+       9.6s training 39%
+      11.2s training 42%
+      12.7s training 45%
+      14.3s training 48%
+      15.8s training 51%
+      17.4s training 54%
+      20.5s training 57%
+      22.0s training 60%
+      23.5s training 63%
+      25.0s training 66%
+      26.5s training 69%
+      28.1s training 72%
+      29.6s training 75%
+      31.1s training 78%
+      32.7s training 81%
+      34.2s training 84%
+      35.7s training 87%
+      37.3s training 90%
+      38.8s saving 92%
+      41.9s ready 100%
+[2_clean_upload] http=202, upload_request_s=5.6, upload_to_ready_s=47.5, status=ready, quality=Great quality ✓
+   PASS  clean sample -> ready 
+       0.5s queued 0%
+       2.1s restoring 10%
+       6.8s training 30%
+       9.9s training 33%
+      11.4s training 36%
+      12.9s training 39%
+      14.4s training 42%
+      15.9s training 45%
+      17.5s training 48%
+      19.0s training 51%
+      20.5s training 54%
+      23.6s training 57%
+      25.1s training 60%
+      26.6s training 63%
+      28.1s training 66%
+      29.7s training 69%
+      31.2s training 72%
+      32.7s training 75%
+      34.2s training 78%
+      35.8s training 81%
+      37.3s training 84%
+      38.8s training 87%
+      40.4s training 90%
+      41.9s saving 92%
+      45.0s ready 100%
+[3_noisy_upload] http=202, upload_to_ready_s=51.2, status=ready, quality_before=Too noisy, score_before=36, quality_after=None, score_after=None, restored=False, error=None
+   FAIL  noisy sample restored -> ready (or clear rejection) 
+[4_short_upload] http=422, seconds=1.3, reason=TOO_SHORT, tip=Record or upload at least 15 seconds of you speaking (20-30 s is best).
+   PASS  too short -> rejected with reason + tip 
+   PASS  rejected sample left no voice 

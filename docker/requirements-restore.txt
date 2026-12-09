@@ -1,0 +1,15 @@
+# Restoration (trainer image only): WPE + Resemble Enhance (MIT) and the small packages its code imports.
+# resemble-enhance (MIT) is installed with --no-deps afterwards (see modal_app.py). DeepSpeed is NOT installed:
+# docker/stubs/deepspeed is an inference-only stand-in (Resemble Enhance needs DeepSpeed only to train).
+nara_wpe==0.0.11
+omegaconf==2.3.0
+resampy==0.4.3
+tabulate==0.9.0
+rich==13.9.4
+celluloid==0.2.0
+matplotlib==3.9.2
+pandas==2.2.3
+ptflops==0.7.4
+packaging
+numpy==1.26.4
+scipy==1.13.1
